@@ -15,7 +15,10 @@ File | Description
 At the moment, a limited set of information is written to the output ntuple due to the current requirements and known access to information.
 
 To add information to the output ntuple, `EventSaverFlatNtuple` would need to be modified in the `beginJob()` function (to create the branches you want) and in the `analyze(...)` function (to set the values for the TTree).  
-`trauma.py` will allow you to set different configurations and load different sequences.  You can modify the `EventSaverFlatNtuple` setup using the `process.tree = cms.EDAnalyzer("EventSaverFlatNtuple",...` options.
+`trauma.py` will allow you to set different configurations and load different sequences.  You can modify the `EventSaverFlatNtuple` setup using 
+```
+process.tree = cms.EDAnalyzer("EventSaverFlatNtuple",...)
+```
 
 ## miniAna
 
