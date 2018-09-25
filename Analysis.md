@@ -6,16 +6,9 @@ Convert EDM inputs into flat ntuples.
 
 ## miniAna
 
-Processing flat ntuples to prepare inputs for machine learning.
-
-## Ntuple Production
-
 Using the CMSSW and C++ environment, trauma is used to prepare ntuples specifically for training.
 (The flat ntuples from C++ framework are passed 
 into the python framework using [uproot](https://github.com/scikit-hep/uproot).)
-
-The two languages are used because of the tools available in their respective ecosystems: 
-C++ (speed, ROOT libraries) & Python (advanced ML tools).
 
 Trauma builds the `Event` for each entry in the ROOT file.
 Physics objects are defined as structs within the framework (`miniAna/interface/physicsObjects.h`).
@@ -56,16 +49,28 @@ Different classes are used to achieve this workflow,
 and each one can be modified or extended by the user 
 (inherit from these classes to build your own!).
 
-#### Standard classes:
+#### Standard classes
 
 Class     | About
 --------- | ---------
 configuration  | Class that contains all information for organization.  Multiple functions that return basic information as well
 Event          | Class that contains all of the information from the event -> loads information from TTree and re-organizes information into structs & functions, calculates weights, etc.
 eventSelection | Class to apply custom event selection (defined by user)
-histogrammer  | Class for generating histograms (interface between TH1/TH2 and CyMiniAna)
-tools          | Collection of functions for doing simple tasks common to different aspects of CyMiniAna
+histogrammer   | Class for generating & saving histograms (interface between TH1/TH2 and trauma)
+tools          | Collection of functions for doing simple tasks common to different aspects of trauma
 truthMatching  | Class for determining the matching between truth and reconstructed objects
 deepLearning   | Class for calculating features and performing inference
 
+#### Machine learning
+
+Class     | About
+--------- | ---------
+deepLearning | Class for handling the training/inference for machine learning tasks.  The training aspect only prepares inputs as it is assumed training is done in a python environment.
+miniTree  | Class similar to `miniTree` that is used exclusively for generating flat ntuples that are used in machine learning contexts
+
 Additional miscellaneous functions are stored in `tools` to access across the framework.
+
+If you add directories to the framework, ensure they will be compiled by checking `BuildFile.xml` and `bin/BuildFile.xml`.  
+If there are issues, it may be necessary to clean the directory and re-compile everything: `scram b clean`
+
+It is also possible to submit batch jobs using the script `python/submitBatchJobs.py` with the text file `batch.txt`.  For more information, please see the wiki page for batch jobs.
