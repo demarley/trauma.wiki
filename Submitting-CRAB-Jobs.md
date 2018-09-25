@@ -1,4 +1,5 @@
 To generate flat ntuples from EDM files, CRAB jobs are necessary to have adequate computing resources.
+The `production` directory of trauma is used to submit CRAB jobs.
 
 A single script `crab-submit.py`, [here](https://github.com/demarley/trauma/blob/master/production/test/crab-submit.py), contains all the necessary information.
 Multiple CRAB jobs can be submitted in one execution, only a few pieces of information need to be modified:
