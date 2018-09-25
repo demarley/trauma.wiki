@@ -1,8 +1,8 @@
-Goldilocks supports batch job submission through a collection of python scripts/classes and text files.  
-Specifically, the framework is tailored towards batch jobs submitted at the LPC.
+Trauma supports batch job submission in `miniAna` through a collection of python scripts/classes and text files.  
+The framework is specifically tailored for submitting batch jobs at the LPC.
 
-Per [this](https://uscms.org/uscms_at_work/computing/setup/batch_systems.shtml#condor_good_ex2) recommendation, 
-the CMSSW repository is uploaded to EOS as a tarball.  
+Per [this](https://uscms.org/uscms_at_work/computing/setup/batch_systems.shtml#condor_good_ex2) 
+recommendation, the CMSSW repository is uploaded to EOS as a tarball.  
 Then, the batch job retrieves the tarball, unpacks it, and runs the framework.
 
 ## Scripts
@@ -26,41 +26,42 @@ File | About
 
 ## Configuration
 The configuration requires a certain set of arguments be defined to successfully submit batch jobs.  
-Here is an example configuration file (`config/batchConfig.txt`):
+Here is an example configuration file (`config/batch.txt`):
 
 ```
+eos_path /store/user/demarley/correlator/trauma/flatNtuples/singlemuon-pu140
+subdir singlemuon-pu140
+eos_tarball_path /store/user/demarley/correlator/trauma/flatNtuples/
 date today
 output_dir eos
-eos_path /store/user/demarley/susy/semi-resolved-tagging/goldilocks/qcd_700-1000
-subdir qcd_700-1000
-eos_tarball_path /store/user/demarley/susy/semi-resolved-tagging/goldilocks/
-files config/QCD_HT700to1000_TuneCUETP8M1_13TeV-madgraphMLM-pythia8.txt
 username demarley
-executable run_training
+executable training
 test False
 submit True
 verbose True
 config config/training.txt
+files config/listOfSingleMuon_PU140.txt
 ```
 
 The different options are defined below.
 
 Argument | Description
 -------- | -----
-date     | The date to be used in the EOS directory for saving the output.  Can be any arbitrary string. The default (`today`) uses the current day the jobs are submitted, e.g., `30Apr2018`.
-output_dir | Output directory.  Only EOS is supported right now. (eos)
-eos_path | Path to store the samples. (`/store/user/lpctop/ttbarAC/flatNtuples/SingleMuonHv3/$TODAY`).  The string `$TODAY` in this setup will be replaced with the current date.
-subdir   | Sub-directory to place the batch files needed to monitor the jobs, e.g, log, error, out, etc. (SingleMuonG)
-eos_tarball_path | Where the tarball of goldilocks exists to use in batch job (/store/user/lpctop/ttbarAC/flatNtuples/CWoLa/)
-files     | The MiniAOD files to access and process into flat ntuples.  (`config/officialSamples/listOfSingleMuonHv3Files.txt`)
-username   | LPC username (demarley)
-executable | The executable you want to process.  There are only two options at the moment. (`run`)
-test     | `True`/`False`: If `True`, only one job will be submitted to batch, else all jobs will be submitted.
-submit   | `True`/`False`: If `True`, jobs will be submitted to batch, otherwise all batch scripts are prepared, but none are submitted.
-verbose  | Lots of print statements -- recommended to be `True` so you can catch crashes.
-config   | The goldilocks configuration file you want to use with all proper options defined (see `config/cmaConfig.txt`)
+date     | The date to be used in the EOS directory for saving the output.  Can be any arbitrary string. The default (`today`) uses the current day the jobs are submitted in the format `30Apr2018`.
+output_dir | Output directory.  Only `eos` is supported for now.
+eos_path   | Path to store the samples on LPC EOS.
+subdir     | Subdirectory to place the batch files needed to monitor the jobs, e.g, log, error, out, etc.
+eos_tarball_path | Where the tarball of trauma exists to use in batch job
+files      | The flat ntuples to process into smaller flat ntuples for training.
+username   | LPC username
+executable | The executable you want to process (`training`)
+test       | Boolean: If `True`, only one job will be submitted to batch, else all jobs will be submitted.
+submit     | Boolean: If `True`, jobs will be submitted to batch, otherwise all batch scripts are prepared, but none are submitted.
+verbose    | Lots of print statements -- recommended to be `True` so you can catch crashes.
+config     | The configuration file you want to use with all proper options defined (see `config/training.txt`)
 
-The configuration is processed using [util.py](https://github.com/cms-ttbarAC/goldilocks/blob/master/python/util.py#L81-L92) which will just read the file and convert the `<arg> <value>` information in each line into a `key:value` dictionary.
-(Some values are then converted from `string` to `boolean`.)  
-Then arguments define different attributes of the `batch/batchSubmission.py` class `BatchSubmission`.
-In the `config` option, e.g., `config/cmaConfig.txt`, the `output path` and `input file` arguments are not necessary, they will be overwritten by the options presented in the batch configuration file.
+The configuration is processed using [utils.py](https://github.com/demarley/trauma/blob/master/miniAna/python/utils.py) 
+which will read the file and store the `<arg> <value>` information in a dictionary
+(some values are converted from `string` to `boolean`).  
+Then, arguments define different attributes of the `batch/batchSubmission.py` class `BatchSubmission`.
+In the `config` option, e.g., `config/training.txt`, the `output path` and `input file` arguments are not necessary, they will be overwritten by the options presented in the batch configuration file.
