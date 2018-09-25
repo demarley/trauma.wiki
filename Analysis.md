@@ -49,7 +49,7 @@ Different classes are used to achieve this workflow,
 and each one can be modified or extended by the user 
 (inherit from these classes to build your own!).
 
-#### Standard classes
+#### Classes
 
 Class     | About
 --------- | ---------
@@ -60,13 +60,8 @@ histogrammer   | Class for generating & saving histograms (interface between TH1
 tools          | Collection of functions for doing simple tasks common to different aspects of trauma
 truthMatching  | Class for determining the matching between truth and reconstructed objects
 deepLearning   | Class for calculating features and performing inference
-
-#### Machine learning
-
-Class     | About
---------- | ---------
-deepLearning | Class for handling the training/inference for machine learning tasks.  The training aspect only prepares inputs as it is assumed training is done in a python environment.
-miniTree  | Class similar to `miniTree` that is used exclusively for generating flat ntuples that are used in machine learning contexts
+deepLearning   | Class for handling the training/inference for machine learning tasks.  The training aspect only prepares inputs as it is assumed training is done in a python environment.
+miniTree       | Class used exclusively for generating flat ntuples that are used in machine learning contexts
 
 Additional miscellaneous functions are stored in `tools` to access across the framework.
 
