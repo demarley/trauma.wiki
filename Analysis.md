@@ -2,12 +2,26 @@ The production and analysis of flat ntuples is described here.
 
 ## production
 
-Convert EDM inputs into flat ntuples.
+First, the framework requires converting EDM inputs into flat ntuples.  
+This is accomplished in the `production` directory.
+
+Using CMSSW, data is loaded from the input EDM files and written to a flat ntuples using a few classes/scripts:
+
+File | Description
+---- | -----------
+`plugins/EventSaverFlatNtuple.cxx` | Loads data from input EDM file and writes specific information to flat ntuples
+`test/trauma.py` | CMSSW configuration file that loads necessary modules and sets the path
+
+At the moment, a limited set of information is written to the output ntuple due to the current requirements and known access to information.
+
+To add information to the output ntuple, `EventSaverFlatNtuple` would need to be modified in the `beginJob()` function (to create the branches you want) and in the `analyze(...)` function (to set the values for the TTree).  
+`trauma.py` will allow you to set different configurations and load different sequences.  You can modify the `EventSaverFlatNtuple` setup using the `process.tree = cms.EDAnalyzer("EventSaverFlatNtuple",...` options.
 
 ## miniAna
 
-Using the CMSSW and C++ environment, trauma is used to prepare ntuples specifically for training.
-(The flat ntuples from C++ framework are passed 
+Using the CMSSW and C++ environment, trauma is used to prepare flat ntuples specifically for training from the flat ntuples generated in `production`.  
+This is accomplished in the `miniAna` directory.  
+(Ultimately, the flat ntuples from C++ framework are passed 
 into the python framework using [uproot](https://github.com/scikit-hep/uproot).)
 
 Trauma builds the `Event` for each entry in the ROOT file.
